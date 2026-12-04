@@ -5,9 +5,9 @@ Start: ten plik + `CLAUDE.md` + [migration/fundacja-status.md](migration/fundacj
 
 | | |
 |--|--|
-| **Ostatnia aktualizacja** | 2026-11-14 — w polityce prywatności pocztę trzyma SEOHOST Sp. z o.o., nie pośrednik z faktury. |
-| **Gałąź / HEAD** | `cursor/publish-legal-pages-7a9c` |
-| **Zmiana bieżąca** | 2026-11-14 — polityka wskazuje SEOHOST Sp. z o.o. (Poznań) jako dostawcę poczty. ARTIGA zostaje poza tekstem: faktura nie oznacza, że ta firma przechowuje wiadomości. |
+| **Ostatnia aktualizacja** | 2026-12-04 — podgląd linków (Open Graph) i raport o linkach do teatrzaangazowany. |
+| **Gałąź / HEAD** | `feat/share-previews` (do `main`) |
+| **Zmiana bieżąca** | 2026-12-04 — podgląd linku ma własny tytuł, opis i zdjęcie 1200×630. Raport o 5 linkach do starego portalu jest w docs. Podmiana tych linków i dopiski w 32 tytułach edycji czekają na decyzję. |
 | **Poprzednia zmiana** | 2026-11-10 — `www.fundacja.dramaway.pl` dostaje 301 na apex w middleware. `X-Robots-Tag` nie jest już na sztywno w `netlify.toml`. |
 | **Poprzednia zmiana** | 2026-11-09 — zajawka: ruch publiczny ląduje na `/`, podgląd przez `?podglad=` i ciasteczko. Indeksowanie dopiero po zdjęciu zajawki. |
 | **Poprzednia zmiana** | 2026-11-07 — H3 w tekstach Portable Text mają jawny styl MuseoModerno SemiBold 18 px, kolor `#282828` i zapis bez wersalików. |
@@ -96,6 +96,8 @@ Stack: Next.js 15, Tailwind v4, shadcn/ui, Sanity Studio v6, Netlify. Kod/CMS EN
 ---
 
 ## Stan teraz
+
+Podgląd przy udostępnianiu jest w kodzie (2026-12-04): tytuł, opis, `og:url` i zdjęcie 1200×630 na podstronach; brak własnego zdjęcia bierze obrazek z ustawień strony, a potem `public/brand/share-default.jpg`. Raport linków do starego portalu: [migration/teatrzaangazowany-linki.md](migration/teatrzaangazowany-linki.md). Otwarte, bez zmian treści w tym wdrożeniu: podmiana 5 linków w Studio i ucięcie dopisku „— Fundacja Drama Way” w 32 tytułach edycji. Po wdrożeniu Jan sprawdza kilka adresów w Facebook Sharing Debugger i LinkedIn Post Inspector.
 
 Treść fundacji jest w Sanity. Publiczne URL-e z IA działają. **Strona główna ma skład z Figmy plus polish desktopowy** (hero od góry kolumny, pasma pełnych kół przy krawędziach, naprzemienne kolory tytułów, klikalne kafelki) **i świadomy pass mobilny poniżej 1024 px** (sticky header + overlay, hero H1 → kwadratowe zdjęcie 1:1 → lead, stacked split tekst → kadr 4:5). Nie pixel-perfect. Nowy mobile hero wymaga sprawdzenia w deploy preview przy 375, 768 i desktopie (H1 w pierwszym ekranie, brak poziomego overflow, desktop bez zmian).
 

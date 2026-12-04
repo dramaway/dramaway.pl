@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, shareImageFromCms } from "@/lib/share-metadata";
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/sections/page-hero";
@@ -15,7 +16,14 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPageBySlug("kontakt");
-  return { title: cmsText(page?.title) || "Kontakt" };
+  const hero = page?.heroImages?.[0];
+  return pageMetadata({
+    title: cmsText(page?.title) || "Kontakt",
+    // Not `excerpt`: there it holds the contact details.
+    description: cmsText(page?.heroLead),
+    path: "/kontakt",
+    image: shareImageFromCms(hero, hero?.alt),
+  });
 }
 
 export default async function ContactPage() {

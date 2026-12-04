@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { UmamiAnalytics } from "@/components/umami-analytics";
 import { brandMetadata } from "@/lib/brand";
 import { getSiteSettings } from "@/lib/sanity/fetch";
+import { shareTags } from "@/lib/share-metadata";
 import { siteIndexingEnabled, siteOrigin } from "@/lib/site-url";
 import "./globals.css";
 
@@ -35,6 +36,9 @@ export async function generateMetadata(): Promise<Metadata> {
       ? { index: true, follow: true }
       : { index: false, follow: false, nocache: true },
     ...brandMetadata(settings),
+    // Listing pages with a static `metadata` inherit this; Next fills
+    // og:title from the page title.
+    ...shareTags({ settings, description }),
   };
 }
 

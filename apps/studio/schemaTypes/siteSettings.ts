@@ -202,7 +202,7 @@ export const siteSettings = defineType({
           name: "shareImage",
           title: "Share image (Open Graph)",
           type: "image",
-          description: "Link preview. Aim for 1200×630. Empty = no og:image.",
+          description: "Link preview for pages without their own photo. Aim for 1200×630. Empty = built-in photo (public/brand/share-default.jpg).",
         }),
       ],
     }),

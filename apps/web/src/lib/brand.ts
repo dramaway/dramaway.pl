@@ -38,8 +38,9 @@ type IconLink = {
 
 /**
  * Tab icon: SVG (prefers-color-scheme inside the file) plus optional PNG
- * pair from Studio for browsers that ignore SVG. Apple / PWA / OG are
- * separate — they do not follow the tab chrome colour.
+ * pair from Studio for browsers that ignore SVG. Apple / PWA icons are
+ * separate — they do not follow the tab chrome colour. Link previews
+ * (Open Graph) live in `share-metadata.ts`.
  */
 export function brandMetadata(settings: SiteSettings | null): Metadata {
   const branding = settings?.branding;
@@ -48,8 +49,6 @@ export function brandMetadata(settings: SiteSettings | null): Metadata {
   const lightPng = imageUrl(branding?.faviconLight, 192);
   const darkPng = imageUrl(branding?.faviconDark, 192);
   const apple = imageUrl(branding?.appleTouchIcon, 180) ?? DEFAULT_BRAND.apple;
-  const appIcon = imageUrl(branding?.appIcon, 512);
-  const share = imageUrl(branding?.shareImage, 1200);
 
   const icon: IconLink[] = [
     { url: svg, type: "image/svg+xml", sizes: "any" },
@@ -77,23 +76,11 @@ export function brandMetadata(settings: SiteSettings | null): Metadata {
   }
   icon.push({ url: ico, type: "image/x-icon", sizes: "32x32" });
 
-  const metadata: Metadata = {
+  return {
     icons: {
       icon,
       apple: [{ url: apple, sizes: "180x180" }],
     },
     manifest: DEFAULT_BRAND.manifest,
   };
-
-  if (share) {
-    metadata.openGraph = { images: [{ url: share, width: 1200 }] };
-    metadata.twitter = { card: "summary_large_image", images: [share] };
-  } else if (appIcon) {
-    metadata.openGraph = {
-      images: [{ url: appIcon, width: 512, height: 512 }],
-    };
-    metadata.twitter = { card: "summary", images: [appIcon] };
-  }
-
-  return metadata;
 }

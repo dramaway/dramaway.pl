@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { publicationPath } from "@/lib/routes";
+import { pageMetadata, shareImageFromCms } from "@/lib/share-metadata";
 import { notFound, redirect } from "next/navigation";
 import { PublicationArticle } from "@/components/publication-article";
 import {
@@ -23,7 +25,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const publication = await getPublicationBySlug(slug);
-  return { title: publication?.title ?? "Czytelnia" };
+  if (!publication) return { title: "Czytelnia" };
+  return pageMetadata({
+    title: publication.title,
+    description: publication.summary ?? publication.bodyText,
+    path: publicationPath(publication.slug),
+    image: shareImageFromCms(publication.cover, publication.cover?.alt),
+    type: "article",
+  });
 }
 
 export default async function PublicationPage({ params }: Props) {

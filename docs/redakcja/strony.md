@@ -13,7 +13,7 @@ Dokument ma zakładki:
 - **Ogólne**: tytuł witryny.
 - **Nawigacja**: menu. Osobna instrukcja: [Menu](menu.md).
 - **Stopka**: logo, adres, cytat.
-- **Ikony**: ikona karty przeglądarki i obrazek do udostępniania. Zwykle zostaje przy osobie od utrzymania.
+- **Ikony**: ikona karty przeglądarki i obrazek do udostępniania. Zwykle zostaje przy osobie od utrzymania. Gdy ktoś wkleja link do strony na Facebooku czy w Messengerze, pojawia się podgląd ze zdjęciem. Zdjęcie bierze się z okładki projektu albo z dużego zdjęcia na górze danej strony. Obrazek do udostępniania z tej zakładki pokazuje się tylko przy stronach bez własnego zdjęcia.
 - **Hero**: duży nagłówek na górze strony głównej. Opis niżej, w rozdziale [Hero](#hero).
 - **Sekcje**: lista bloków pod dużym nagłówkiem. Opis niżej, w rozdziale [Sekcje](#sekcje).
 
