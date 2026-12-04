@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, shareImageFromCms } from "@/lib/share-metadata";
 import { BlobRow } from "@/components/sections/blob-row";
 import { ContentModules } from "@/components/sections/content-modules";
 import { PageHero } from "@/components/sections/page-hero";
@@ -11,7 +12,16 @@ import { getProjects } from "@/lib/sanity/fetch";
 import type { ProjectListItem } from "@/lib/sanity/types";
 import { getProjectsLanding } from "@/lib/landing-page";
 
-export const metadata: Metadata = { title: "Projekty" };
+export async function generateMetadata(): Promise<Metadata> {
+  const landing = await getProjectsLanding();
+  const slide = landing.slides[0];
+  return pageMetadata({
+    title: "Projekty",
+    description: landing.lead,
+    path: "/projekty",
+    image: shareImageFromCms(slide?.image, slide?.alt),
+  });
+}
 export const revalidate = 60;
 
 function isActive(project: ProjectListItem) {

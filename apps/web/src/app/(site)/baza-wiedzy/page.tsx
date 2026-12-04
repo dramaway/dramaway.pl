@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, shareImageFromCms } from "@/lib/share-metadata";
 import { notFound } from "next/navigation";
 import { PageArticle } from "@/components/page-article";
 import { Section } from "@/components/layout/section";
@@ -36,7 +37,16 @@ import { hasHeroImage } from "@/lib/sanity/image";
 import type { PublicationListItem } from "@/lib/sanity/types";
 import { LIST_CTA_LABEL, SUBPAGE } from "@/lib/subpage-copy";
 
-export const metadata: Metadata = { title: "Baza wiedzy" };
+export async function generateMetadata(): Promise<Metadata> {
+  const page = await getPageBySlug("baza-wiedzy");
+  const hero = page?.heroImages?.[0];
+  return pageMetadata({
+    title: "Baza wiedzy",
+    description: page?.heroLead ?? page?.excerpt,
+    path: "/baza-wiedzy",
+    image: shareImageFromCms(hero, hero?.alt),
+  });
+}
 export const revalidate = 60;
 
 type SearchParams = Promise<{

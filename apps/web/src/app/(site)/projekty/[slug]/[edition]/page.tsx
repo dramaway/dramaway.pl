@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, shareImageFromCms } from "@/lib/share-metadata";
 import { notFound } from "next/navigation";
 import { LeadGallery } from "@/components/sections/lead-gallery";
 import { PageHero } from "@/components/sections/page-hero";
@@ -31,10 +32,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProjectBySlug(slug);
   const edition = project?.editions?.find((item) => item.slug === editionSlug);
   if (!project || !edition) return { title: "Edycja" };
-  return {
+  const still = edition.gallery?.find(Boolean);
+  return pageMetadata({
     title: `${projectEditionHeading(project.slug, edition)} — ${project.title}`,
-    alternates: { canonical: editionPath(slug, editionSlug) },
-  };
+    description: edition.summary ?? edition.theme ?? project.summary,
+    path: editionPath(slug, editionSlug),
+    image:
+      shareImageFromCms(still, still?.alt) ??
+      shareImageFromCms(project.cover, project.cover?.alt),
+  });
 }
 
 export default async function EditionPage({ params }: Props) {

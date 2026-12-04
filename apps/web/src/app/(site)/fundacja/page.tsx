@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, shareImageFromCms } from "@/lib/share-metadata";
 import { FundacjaDocuments } from "@/components/sections/fundacja-documents";
 import { FundacjaGallery } from "@/components/sections/fundacja-gallery";
 import { FundacjaHistory } from "@/components/sections/fundacja-history";
@@ -12,7 +13,13 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const about = await getResolvedAboutPage();
-  return { title: about.title || "O fundacji" };
+  const slide = about.slides[0];
+  return pageMetadata({
+    title: about.title || "O fundacji",
+    description: about.lead,
+    path: "/fundacja",
+    image: shareImageFromCms(slide?.image, slide?.alt),
+  });
 }
 
 export default async function FundacjaIndexPage() {

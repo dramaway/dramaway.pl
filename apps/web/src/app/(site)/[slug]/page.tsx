@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, shareImageFromCms } from "@/lib/share-metadata";
 import { notFound, permanentRedirect } from "next/navigation";
 import { NewsArticle } from "@/components/news-article";
 import { PageArticle } from "@/components/page-article";
@@ -36,9 +37,19 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = await getPageByPublicSlug(slug);
-  if (page) return { title: page.title };
-  const news = await resolveNews(slug);
-  return { title: news?.title ?? "Fundacja Drama Way" };
+  const doc = page ?? (await resolveNews(slug));
+  if (!doc) return { title: "Fundacja Drama Way" };
+  const hero = doc.heroImages?.[0];
+  return pageMetadata({
+    title: doc.title,
+    description:
+      doc.excerpt ?? (page ? page.heroLead : null),
+    path: page
+      ? publicPathForPage(page)
+      : publicPathForPage({ slug: doc.slug, isNews: true }),
+    image: shareImageFromCms(hero, hero?.alt),
+    type: page ? "website" : "article",
+  });
 }
 
 async function resolveNews(slug: string) {
