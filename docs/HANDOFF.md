@@ -5,9 +5,10 @@ Start: ten plik + `CLAUDE.md` + [migration/fundacja-status.md](migration/fundacj
 
 | | |
 |--|--|
-| **Ostatnia aktualizacja** | 2026-12-04 — podgląd linków (Open Graph) i raport o linkach do teatrzaangazowany. |
-| **Gałąź / HEAD** | `feat/share-previews` (do `main`) |
-| **Zmiana bieżąca** | 2026-12-04 — podgląd linku ma własny tytuł, opis i zdjęcie 1200×630. Raport o 5 linkach do starego portalu jest w docs. Podmiana tych linków i dopiski w 32 tytułach edycji czekają na decyzję. |
+| **Ostatnia aktualizacja** | 2026-12-23 — fallback fontu dla H3 w tekstach Portable Text. |
+| **Gałąź / HEAD** | `szaroale-pl-text-h3-museo-moderno` (do `main`) |
+| **Zmiana bieżąca** | 2026-12-23 — H3 w tekstach Portable Text używa lokalnego MuseoModerno SemiBold z fallbackiem `"museoModerno Fallback"`, w rozmiarze 18 px i kolorze `#282828`. |
+| **Poprzednia zmiana** | 2026-12-04 — podgląd linku ma własny tytuł, opis i zdjęcie 1200×630. Raport o 5 linkach do starego portalu jest w docs. Podmiana tych linków i dopiski w 32 tytułach edycji czekają na decyzję. |
 | **Poprzednia zmiana** | 2026-11-10 — `www.fundacja.dramaway.pl` dostaje 301 na apex w middleware. `X-Robots-Tag` nie jest już na sztywno w `netlify.toml`. |
 | **Poprzednia zmiana** | 2026-11-09 — zajawka: ruch publiczny ląduje na `/`, podgląd przez `?podglad=` i ciasteczko. Indeksowanie dopiero po zdjęciu zajawki. |
 | **Poprzednia zmiana** | 2026-11-07 — H3 w tekstach Portable Text mają jawny styl MuseoModerno SemiBold 18 px, kolor `#282828` i zapis bez wersalików. |
