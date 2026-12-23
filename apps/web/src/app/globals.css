@@ -4748,7 +4748,9 @@ h3:focus-within:not(.listing-spec-title):not(.portable-heading-display) {
 }
 
 .portable-heading-display {
-  font-family: var(--font-display);
+  font-family:
+    var(--font-museomoderno), "museoModerno Fallback", ui-sans-serif, system-ui,
+    sans-serif;
   font-size: var(--text-pt-h3);
   font-weight: 600;
   color: var(--color-ink);
